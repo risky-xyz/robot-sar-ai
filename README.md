@@ -1,8 +1,5 @@
 # Sistem Agen Cerdas Terpadu: Robot SAR Otonom di Zona Runtuhan Gempa
 
-**Tugas Besar Praktikum Kecerdasan Buatan (Individu)**  
-Program Studi Teknik Komputer, Fakultas Teknik Elektro, Telkom University Surabaya (2026)
-
 ---
 
 ## 1. Ringkasan Proyek
