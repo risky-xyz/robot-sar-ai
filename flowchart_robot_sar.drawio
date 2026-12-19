@@ -1,0 +1,66 @@
+<mxfile host="app.diagrams.net" modified="2026-12-19T00:15:00.000Z" agent="Antigravity" version="24.7.17">
+  <diagram id="sar-agent-flow" name="Alur Sistem Agen Cerdas Robot SAR">
+    <mxGraphModel dx="1420" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="ALUR SISTEM TERPADU ROBOT SAR OTONOM (PENCARIAN JALUR, LOGIKA FUZZY, DAN GENETIC ALGORITHM)" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontStyle=1;fontSize=14;fontFamily=Times New Roman;" vertex="1" parent="1">
+          <mxGeometry x="80" y="20" width="980" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="Mulai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontFamily=Times New Roman;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="120" y="70" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="io1" value="Muat Peta 20x20,&#xa;Rintangan, Biaya &amp; 8 Target&#xa;(config/environment.json)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="240" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_fuzzy" value="Modul Logika Fuzzy Mamdani&#xa;Masukan: Sinyal Kehidupan &amp; Bahaya&#xa;(9 Aturan, Defuzzifikasi Centroid)&#xa;Keluaran: Skor Urgensi T1..T8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="250" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_algo" value="Pilih Algoritma&#xa;Pencarian Jalur?&#xa;(A* / BFS / DFS / Greedy)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="380" y="130" width="210" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_search" value="Hitung Matriks Biaya &amp; Jalur&#xa;Antarpasangan (Start &amp; T1..T8)&#xa;Heuristik A*: Manhattan x c_min" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="365" y="270" width="240" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_opt" value="Mode Optimasi&#xa;Urutan Kunjungan?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="690" y="135" width="180" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_ga" value="Genetic Algorithm (GA)&#xa;1. Inisialisasi Populasi Permutasi&#xa;2. Evaluasi Penalti J(pi) &amp; Fitness&#xa;3. Elitism + Seleksi Turnamen&#xa;4. Order Crossover (OX) &amp; Mutasi Swap" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="265" width="260" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dec_gen" value="Generasi &lt; Maks?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="695" y="395" width="150" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_bf" value="Brute Force Eksak&#xa;Evaluasi Seluruh 8! = 40.320&#xa;Permutasi sebagai Pembanding" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="270" width="190" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="p_stitch" value="Rangkai Jalur Penuh Robot SAR&#xa;S -&gt; Urutan Terbaik T_i&#xa;Hitung Langkah, Biaya, &amp; Penalti" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="510" width="240" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="io_out" value="Tampilkan Visualisasi Peta,&#xa;Animasi Robot, Kurva GA,&#xa;dan Ringkasan Metrik" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#fff2cc;strokeColor=#d6b656;fontFamily=Times New Roman;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="355" y="512" width="240" height="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="end" value="Selesai" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontFamily=Times New Roman;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="120" y="520" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" target="io1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="io1" target="p_fuzzy"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="p_fuzzy" target="dec_algo"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="dec_algo" target="p_search"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="p_search" target="dec_opt"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="GA" edge="1" parent="1" source="dec_opt" target="p_ga"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="Brute Force" edge="1" parent="1" source="dec_opt" target="p_bf"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="p_ga" target="dec_gen"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="Ya (Loop)" edge="1" parent="1" source="dec_gen" target="p_ga">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="605" y="432"/><mxPoint x="605" y="312"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="Tidak" edge="1" parent="1" source="dec_gen" target="p_stitch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="p_bf" target="p_stitch"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="p_stitch" target="io_out"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="io_out" target="end"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
